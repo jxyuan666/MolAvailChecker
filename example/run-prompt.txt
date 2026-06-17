@@ -1,0 +1,17 @@
+Run the example batch lookup from the project root:
+
+python .\buse\batch_smiles_availability_lookup.py `
+  --input-csv .\example\input\mw-filter-example.csv `
+  --column smiles `
+  --output-root .\example\output `
+  --runner fast `
+  --headless `
+  --workers 1 `
+  --blocked-retry-workers 1 `
+  --blocked-cooldown-seconds 30 `
+  --max-blocked-rounds 3
+
+Then inspect:
+
+.\example\output\batch_summary.json
+.\example\output\row_0001\result.json

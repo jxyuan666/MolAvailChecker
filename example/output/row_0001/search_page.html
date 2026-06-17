@@ -1,0 +1,2324 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head>
+    <meta name="referrer" content="unsafe-url">
+    <title>ChemicalBook---化学产品搜索 化学产品目录</title>
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link href="/CSS/index_layout.css?v=1.83" type="text/css" rel="stylesheet">
+    <link href="/UserManager/Themes/Red/Default.css" rel="stylesheet">
+    <link href="/UserManager/Themes/Red/web1.css" rel="stylesheet">
+    <link href="/UserManager/Themes/Red/web.css?v=1.0" rel="stylesheet">
+    <link href="/Help/csshelp/helpb.css" rel="stylesheet">
+    <link href="/Help/csshelp/helpindex.css" rel="stylesheet">
+    <link href="/control/themes/share.css" rel="stylesheet">
+    <link href="/Validation/Css/robot.css" rel="stylesheet">
+    <link href="/control/themes/common.css?v=2.3.1" rel="stylesheet" type="text/css">
+    <link href="/control/themes/index.css?v=1.0.2" rel="stylesheet" type="text/css">
+
+    
+    <script src="/Themes/Jquery/jquery-1.11.1.min.js" type="text/javascript"></script>
+    <script src="/Validation/Js/Validation.js" type="text/javascript"></script>
+    <script src="/control/gocaigoubang.js?v=1.0.2" type="text/javascript"></script>
+    
+    <style type="text/css">
+        .btSpan {
+            position: relative;
+            cursor: pointer;
+            color: #0066CC;
+        }
+
+        #dynamicDiv {
+            position: absolute;
+            background-color: white;
+            display: none;
+            padding: 10px;
+            border-left: 1px whitesmoke solid;
+            border-top: 1px whitesmoke solid;
+            border-right: 1px #0066CC solid;
+            border-bottom: 1px #0066CC solid;
+        }
+
+            #dynamicDiv a {
+                color: #0066CC;
+            }
+
+        a {
+            color: #0066CC;
+        }
+
+        /*  #Keywords {
+            height: 40px;
+            width: 500px;
+            line-height: 40px;
+            border: 2px solid #29b5ce;
+            padding: 0 0 0 15px;
+            float: left;
+            box-sizing: border-box;
+        }
+
+        #SearchBtn {
+            background: url(../image/icon_index.png) no-repeat 38px -15px;
+            cursor: pointer;
+        }
+*/
+        .sea_but2, #SearchBtn, .sea_but_radius {
+            height: 40px;
+            width: 100px;
+            padding: 2px;
+            border: none;
+        }
+
+        /*     #SearchBtn:hover {
+                background: url(../image/icon_index.png) no-repeat 38px -15px;
+                cursor: pointer;
+            }*/
+    </style>
+    <script src="https://mapi.chemicalbook.com/Scripts/LogInfo.js" type="text/javascript"></script>
+    <link rel="miphtml" href="https://mip.chemicalbook.com/Search.aspx?keyword=%255b2-(4-fluorophenyl)-2-oxoethyl%255dazanium%2bchloride">
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("[data-caigoubangdata='true']").mouseenter(function () {
+            var userName = getCookie("userName");
+            if (userName) {
+                //$.ajax({
+                //    url: "/UserProfile/PurchaseHelper/Tools/TotalPurchaseTask.ashx",
+                //    cache: false,
+                //    type: "Post",
+                //    data: { user: userName },
+                //    dataType: "json",
+                //    success: function (data) {
+                //        if (data) {
+                //            if (data.CountOfInquiry > 0) {
+                //                $("#lt_Inquiry").text("" + data.CountOfInquiry + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_Inquiry").text("");
+                //            }
+                //            if (data.CountOfAlreadyQuotation > 0) {
+                //                $("#lt_AlreadyQuotation").text("" + data.CountOfAlreadyQuotation + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_AlreadyQuotation").text("");
+                //            }
+                //            if (data.CountOfWaitPament > 0) {
+                //                $("#lt_WaitPayment").text("" + data.CountOfWaitPament + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitPayment").text("");
+                //            }
+                //            if (data.CountOfWaitDelivery > 0) {
+                //                $("#lt_WaitDelivery").text("" + data.CountOfWaitDelivery + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitDelivery").text("");
+                //            }
+                //            if (data.CountOfAlreadyDelivery > 0) {
+                //                $("#lt_WaitGoodsReceive").text("" + data.CountOfAlreadyDelivery + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitGoodsReceive").text("");
+                //            }
+                //        }
+                //    }
+                //});
+                //$.ajax({
+                //    url: "/UserProfile/PurchaseHelper/Tools/TotalSaleTask.ashx",
+                //    cache: false,
+                //    type: "Post",
+                //    data: { user: userName },
+                //    dataType: "json",
+                //    success: function (data) {
+                //        if (data) {
+                //            if (data.CountOfWaitQuotation > 0) {
+                //                $("#lt_WaitQuotation").text("" + data.CountOfWaitQuotation + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitQuotation").text("");
+                //            }
+                //            if (data.CountOfWaitConfirm > 0) {
+                //                $("#lt_WaitConfirm").text("" + data.CountOfWaitConfirm + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitConfirm").text("");
+                //            }
+                //            if (data.CountOfWaitPament > 0) {
+                //                $("#lt_WaitPayments").text("" + data.CountOfWaitPament + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitPayments").text("");
+                //            }
+                //            if (data.CountOfWaitDelivary > 0) {
+                //                $("#lt_WaitDelivary").text("" + data.CountOfWaitDelivary + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitDelivary").text("");
+                //            }
+                //            if (data.CountOfWaitReceiveGoods > 0) {
+                //                $("#lt_WaitGoodsReceives").text("" + data.CountOfWaitReceiveGoods + "").addClass("color_red");
+                //            }
+                //            else {
+                //                $("#lt_WaitGoodsReceives").text("");
+                //            }
+                //        }
+                //    }
+                //});
+            }
+        });
+    })
+    function change_search_style(obj) {
+        var objs = ['buy_search', 'sell_search', 'products_search'];
+        for (var i = 0; i < objs.length; i++) {
+            document.getElementById(objs[i]).className = 'search_tag_b';
+        }
+        obj.className = 'search_tag_a';
+    }
+
+
+    var url = "https://www.chemicalbook.com";
+    var title = "化学产品供应商搜索--ChemicalBook";
+    function makeLink() {
+        if (document.all)
+            window.external.AddFavorite(url, title)
+    }
+    function getCookie(name) {
+        var arr, reg = new RegExp("(^| )" + name + "=([^;]*)(;|$)");
+        if (arr = document.cookie.match(reg))
+            return unescape(arr[2]);
+        else
+            return null;
+    }
+    function change(obj) {
+        //localStorage.clear();
+        localStorage.setItem("_elementId", $(obj).attr("id") || "");
+    }
+</script></head>
+
+
+<body>
+    
+    
+    
+    <div class="topnavbox">
+        <div class="topnav">
+            
+            <div class="fl welcome" id="divLogin">你好！欢迎来到ChemicalBook。<a onclick="blur()" href="/UserManager/Login.aspx">登录</a><a onclick="blur()" href="/UserManager/Register.aspx">注册</a></div>
+            
+            
+
+            <div class="languang fr" style="position: relative; top: 4px">
+                <a href="/Search.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=" id="TransCN" data-source="ch">
+                    <img src="https://img.chemicalbook.com/Content/img/languang_03.jpg" class="Selected"></a>
+                <a href="/Search_EN.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=" id="TransEN" data-source="en">
+                    <img src="https://img.chemicalbook.com/Content/img/languang_05.jpg"></a>
+                <a href="/Search_JP.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=" id="TransJP" data-source="jp">
+                    <img src="https://img.chemicalbook.com/Content/img/languang_09.jpg"></a>
+                <a href="/Search_DE.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=" id="TransDE" data-source="de">
+                    <img src="https://img.chemicalbook.com/Content/img/languang_07.jpg"></a>
+                <a href="/Search_KR.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=" id="TransKR" data-source="kr">
+                    <img src="https://img.chemicalbook.com/Content/img/languang_10.jpg"></a>
+                
+                
+            </div>
+            <div class="fr topnav_r">
+                <ul>
+                    <li class="pulldown">
+                        
+                        <a href="/UserProfile/companyinfoManage.aspx">我的ChemicalBook</a>
+                        <div class="inquiry2">
+                            <dl>
+                                <dd><a href="/UserProfile/ApplyNewProduct.aspx" target="_blank" id="left_ApplyNewProduct" onclick="change(this)">发布产品<b></b></a></dd>
+                                <dd><a href="/UserProfile/ProductManagement.aspx" target="_blank" id="left_PublishProductManager" onclick="change(this)">产品管理<b></b></a></dd>
+                                <dd><a href="/UserProfile/Free_GatherData.aspx" target="_blank">发布供应信息<b></b></a></dd>
+                                <dd><a href="/UserProfile/MyGoldProductList.aspx" target="_blank">黄金产品设置<b></b></a></dd>
+                            </dl>
+                            <dl>
+                                <dd><a href="/UserProfile/LargeGoods.aspx" target="_blank">大货产品设置<b></b></a></dd>
+                                <dd><a href="/UserProfile/ThroughTrain.aspx" target="_blank">直通车产品设置<b></b></a></dd>
+                            </dl>
+                        </div>
+                        
+                        <div class="icon_pd">∨</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="fr topnav_l">
+                <ul>
+                    
+                    <li><a onclick="blur()" href="/UserProfile/Free_GatherData.aspx">发布供应信息</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <form method="post" action="./Search.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="nZwwdPLQMDKFvD/lW2U+LNwbTgmoVDr6O3fzcgnyGIAjt5bbGDfYg6bzW9j/941/YBw1yvXgXio1VxHc1KAqo+9Vb5dcbKHcl1AXpJoi2Atm62+fDKJVTUcroeHmR63qB19+zaTk24ASItLN8eO2HI04z8iNmAzMGhrVRLtDp25jgDWnrWDU3KqGKVxf1zaYlOKmmkzChkI9A+mh6yxvBAB5cngCwXnhn9cSiQc2LIYiLvrB9//ME5hVMRP7x0tdgY67Phxjgvjst15/cNCfip1g7mADQfhDWrp1tx+07pteBCsa1LMCzPQ+w6paU3j2fmlhd8r5tlivN4qj4EuZmfWqIcF4NZCugI1asa8gJE/pNwWVUdrAlv16JdYA77kPBiVmsvmE7fjuRZJCmk/HO2iqWUnHjhD4ZLoxuaxeHKFtEViSdsxcZLdYys7sMFEDOvIeGJZj8OJmrt4sdjN4/IlTOpx9aA5prtnhBObx4Cue1OcBoEqNKG3DGTqkFUmBBeGfq6mkTq9uMsrrfCuild0Xy1NJGeg81ltx+I5oJ3d6grsBop0RvHilKh0Sk4P+t4xGQqso2crmYNtjjgHvWLgpoifiIr6H8BYNgmSnPTYnILAuemZp2J9H7j3hvhFoTy9pB2LfrkajmXVifxfFFyyj/ObCyrUsMw4MIjvdMVg53zm1O7tvm81J+4WHpXPft7JJCSfMkIaDuCRXp+IjORV3Em2OEgFcdDXXNCPlwU2H8KCa" style="">
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="BBBC20B8" style="">
+</div>
+
+        <header style="background: #FFF">
+            <div class="headerbox"> 
+                <a class="logol" href="/ProductIndex.aspx" title="ChemicalBook" aria-label="Chemicalbok logo">
+                    <img src="https://www.chemicalbook.com/control/image/logo.gif" width="207" height="50" alt="ChemicalBook">
+                </a>
+                <div class="searchbox fl">
+                    <div class="downList" data-searchtype="true">
+                        <div class="focus-key">
+                            <span class="center-ib">
+                                <span class="keytext">化学性质</span></span>
+                            <i class="icon-angle-down"></i>
+                        </div>
+                        <ul>
+                            <li data-val="supply">供应商</li>
+                            <li data-val="prop">化学性质</li>
+                        </ul>
+                        <input type="hidden" value="prop" name="searchtypeinput" data-searchtype-input="true" style="">
+                    </div>
+                    <input name="_ctl0:hid_typeText" type="text" value="products_search" id="hid_typeText" style="visibility: hidden; display: none;">
+                    
+                    <input name="_ctl0:Keywords" type="text" value="[2-(4-fluorophenyl)-2-oxoethyl]azanium chloride" maxlength="230" id="Keywords" class="sea_input widthchange" placeholder="请输入产品名称、CAS号查询" style="">
+                    <div class="sbut1box">
+                        <input name="" id="SearchBtn" type="button" class="sea_but1" data-module="SearchType" data-two-module="" data-search-value="" data-page-url="Search.aspx" style="">
+                    </div>
+
+                    
+                </div>
+                <span><a class="btn_org_gradient" href="/StructuredSearch.htm" target="_blank">结构式检索</a></span>
+                <a class="ktss" href="https://bio.chemicalbook.com" target="_blank" aria-label="抗体搜索">抗体搜索</a>
+            </div>
+
+        </header>
+
+        <div style="border-bottom: 2px solid #29b5ce;"></div>
+  
+
+        <div class="BoxW category-banner-me">
+            <div class="clear"></div>
+            
+    <link href="/Themes/Jquery/jquery-ui.min.css" rel="stylesheet">
+    <style type="text/css">
+        .i_imglist {
+            width: 166px;
+            height: 100px;
+            z-index: 0;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2px;
+            border: 1px solid #333;
+        }
+
+            .i_imglist li img {
+                width: 166px;
+                height: 100px;
+                display: block;
+                border: none;
+            }
+
+        .J_imgList_meryer {
+            width: 166px;
+            height: 120px;
+            z-index: 0;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2px;
+            border: 1px solid #333;
+        }
+
+            .J_imgList_meryer li img {
+                width: 166px;
+                height: 120px;
+                display: block;
+                border: none;
+            }
+
+        .dangerI2 {
+            border: 1px solid #ccc;
+            padding: 5px;
+            width: 280px;
+            margin: 0px 10px;
+            border-radius: 3px;
+            height: 25px;
+            float: left;
+        }
+
+            .dangerI2:hover {
+                border: 1px solid #ff7300;
+            }
+
+        .dangerI2 {
+            width: 140px;
+        }
+
+        .dangerI3 {
+            background: #29b5ce;
+            height: 36px;
+            width: 80px;
+            cursor: pointer;
+            border-radius: 3px;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            font-family: "微软雅黑";
+            border: none;
+            float: left;
+        }
+
+        a.bookMallA {
+            background: #e60012;
+            color: #FFF;
+            padding: 4px 10px;
+            border-radius: 3px;
+            top: -5px;
+            width: 60%;
+            text-align: center;
+            margin-top: 6px;
+            font-size: 13px;
+            font-family: "微软雅黑";
+        }
+
+        a.bookzs {
+            background: #090;
+            color: #fff;
+            padding: 1px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: block;
+            width: 34px;
+            text-align: center
+        }
+
+            a.bookzs:hover {
+                background: #29b5ce
+            }
+
+        a.pricezs {
+            width: 110px;
+            height: 29px;
+            background: url(images/price.gif) no-repeat left top;
+            color: #e60012;
+            line-height: 29px;
+            font-size: 13px;
+            padding: 0 0 0 12px;
+        }
+
+            a.pricezs:hover {
+                background: url(images/price.gif) no-repeat left -29px;
+                color: #fff
+            }
+
+        .popbuy {
+            border: none !important;
+            position: relative;
+        }
+
+        .noneframe .ui-dialog-titlebar {
+            display: none;
+        }
+
+        .ui-widget-content {
+            background: none;
+        }
+
+        .u-flyer {
+            display: block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            position: fixed;
+            z-index: 9999;
+        }
+
+        .danger {
+            margin-top: 10px;
+            line-height: 25px;
+            background-color: #fcf9e5;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            min-height: 25px;
+        }
+
+            .danger img {
+                width: 30px;
+                height: 25px;
+                margin-left: 20px;
+                float: left;
+            }
+
+        .danger_1 {
+            font-size: 16px;
+            color: red;
+            margin-left: 20px;
+            margin-right: 50px;
+            float: left;
+        }
+
+        .danger_2 {
+            font-size: 14px;
+            color: #707d78 !important;
+            float: left;
+            margin-right: 10px;
+            padding: 2px 13px;
+            border-radius: 20px;
+            background-color: #fdecd4;
+            position: relative;
+            top: -2px;
+        }
+
+            .danger_2:hover {
+                color: #ff7800 !important;
+            }
+
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        .fast {
+            width: 994px;
+            border: 1px solid #e3e8f2;
+            padding-bottom: 12px;
+            margin: 20px auto 0;
+        }
+
+        .fastt {
+            height: 40px;
+            line-height: 40px;
+            background-color: #f7f8fa;
+            width: 100%;
+            padding-left: 30px;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+
+        .fastb {
+            padding: 15px 30px;
+            box-sizing: border-box;
+            width: 100%;
+            display: inline-block;
+        }
+
+        .fal {
+            float: left;
+            width: 420px;
+        }
+
+        .falt {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .falist {
+            margin-top: 10px;
+            width: 100%;
+            display: inline-block;
+        }
+
+        .fspan {
+            width: 70px;
+            display: inline-block;
+            float: left;
+            line-height: 36px;
+            color: #666;
+            font-size: 14px;
+            position: relative;
+        }
+
+            .fspan i {
+                color: red;
+                position: absolute;
+                top: 0;
+                left: -9px;
+                font-style: normal;
+                font-size: 16px;
+            }
+
+        .fsdiv, .fxk1, .fxk2, .fxk3 {
+            width: 345px;
+            height: 36px;
+            float: left;
+        }
+
+        .fsdiv, .fxk2 {
+            border: 1px solid #dbdee5;
+            border-radius: 5px;
+        }
+
+            .fsdiv input {
+                width: 200px;
+                height: 36px;
+                float: left;
+                margin-left: 15px;
+                border: 0;
+                outline: none;
+                border-radius: 5px;
+            }
+
+            .fxk2 input, .linput {
+                width: 100%;
+                padding: 0 15px;
+                box-sizing: border-box;
+                border: 0;
+                height: 36px;
+                outline: none;
+                border-radius: 5px;
+            }
+
+            .fsdiv select {
+                float: left;
+                width: 110px;
+                height: 36px;
+                border: 0;
+                background-color: #fff;
+            }
+
+        .fxk1 select {
+            width: 49%;
+            display: inline-block;
+            height: 36px;
+            border: 1px solid #dbdee5;
+            border-radius: 5px;
+            background-color: #fff;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+
+        .fxk1 label {
+            font-size: 14px;
+            color: #333;
+            margin-right: 10px;
+            line-height: 36px;
+        }
+
+            .fxk1 label input {
+                margin-right: 3px;
+                outline: none;
+                position: relative;
+                top: 2px;
+            }
+
+        .falef {
+            margin-left: 90px;
+        }
+
+        .fsbtn {
+            width: 170px;
+            height: 36px;
+            margin: 10px auto 0;
+        }
+
+            .fsbtn input {
+                width: 100%;
+                height: 36px;
+                border: 0;
+                font-size: 16px;
+                color: #fff;
+                background: -webkit-linear-gradient(left, #ffa758, #ff7801);
+                background-color: #29afc8;
+                border-radius: 36px;
+                cursor: pointer;
+            }
+
+                .fsbtn input:hover {
+                    background: #ff7800;
+                }
+
+        .ftxt {
+            width: 975px;
+            margin: 20px auto 0;
+            height: 55px;
+            display: block;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            top: 5px;
+        }
+
+            .ftxt span, .fasp1 {
+                height: 16px;
+                background: #fef1c9;
+                border: 1px solid #fc9c33;
+                border-radius: 2px;
+                font: normal 12px Arial, Helvetica, sans-serif;
+                padding: 0 8px;
+                color: #ff7800;
+                display: inline-block;
+                border-radius: 3px;
+                margin-right: 7px;
+            }
+
+        .fasp1 {
+            margin-left: 5px;
+        }
+
+        .fasp2 {
+            float: right;
+            color: #333;
+            font-size: 13px;
+            margin-right: 30px;
+        }
+
+        .linput {
+            width: 193px !important;
+            display: inline-block;
+            border: 1px solid #dbdee5;
+            border-radius: 5px;
+        }
+
+        .yzm {
+            width: 130px;
+            height: 34px;
+            border: 1px solid #ff7800;
+            text-align: center;
+            color: #ff7800;
+            line-height: 34px;
+            font-size: 14px;
+            border-radius: 5px;
+            display: inline-block;
+            background-color: #fff6ee;
+            text-decoration: none;
+            outline: none;
+        }
+
+            .yzm:hover {
+                background-color: #ff7800;
+                color: #fff;
+            }
+
+        .shadow {
+            width: 100%;
+            height: 100%;
+            background-color: #333;
+            opacity: 0.5;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+        }
+
+        .pointw {
+            width: 400px;
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 5px;
+            position: fixed;
+            top: 150px;
+            left: 50%;
+            margin-left: -200px;
+            z-index: 9999;
+            box-shadow: 1px 1px 8px 1px #b8b8b8;
+        }
+
+        .ptc {
+            position: absolute;
+            right: 10px;
+            top: 1px;
+            color: #333;
+            font-size: 24px;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .mimg {
+            width: 60px;
+            height: 60px;
+            margin: 30px auto 0;
+        }
+
+        .mjf {
+            text-align: center;
+            margin-top: 20px;
+            color: #ff798a;
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .mjs {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .ovb {
+            width: 100px;
+            padding: 0 20px;
+            height: 32px;
+            background-color: #1d9fff;
+            text-align: center;
+            line-height: 32px;
+            color: #fff;
+            border-radius: 3px;
+            font-size: 14px;
+            display: block;
+            margin: 40px auto 20px;
+            cursor: pointer;
+        }
+
+        .productimg {
+            width: 150px;
+            height: 100px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+            .productimg img {
+                max-width: 150px;
+                max-height: 100px
+            }
+
+        .win {
+            width: 150px;
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ZhiS {
+            width: 150px;
+            height: 100px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+            .ZhiS div {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                left: -100%;
+                text-align: center;
+            }
+
+        .rightB {
+            width: 20px;
+            height: 30px;
+            font-size: 18px;
+            color: #fff;
+            background: rgba(0,0,0,0.5);
+            position: absolute;
+            right: 0;
+            top: 40%;
+            line-height: 30px;
+            text-align: center;
+            cursor: pointer;
+            display: none;
+        }
+
+        .leftB {
+            width: 20px;
+            height: 30px;
+            font-size: 18px;
+            color: #fff;
+            background: rgba(0,0,0,0.5);
+            position: absolute;
+            left: 0;
+            top: 40%;
+            line-height: 30px;
+            text-align: center;
+            cursor: pointer;
+            display: none;
+        }
+
+        .ZhiS img {
+            max-width: 150px;
+            max-height: 100px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+            -o-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
+        }
+
+        .zw00{width:998px;height:90px; display:block; margin-top: 15px;border:1px solid #009900; position:relative;background:url(image/zhiwutiquwu.jpg) no-repeat}
+        .zw11,.zw22,.zw33{width:100px;height:80px;border-radius: 50%; background:#fff; overflow:hidden;}
+        .zw11{ position:absolute;top:5px;left:10px;}
+        .zw33{ position:absolute;top:5px;right:125px;}
+        .zw22{ position:absolute;top:5px;right:10px;}
+        .zw00 img{width:100px;height:100px}
+    </style>
+
+    
+    <script src="js/jquery-image.js"></script>
+    <script src="/Themes/Jquery/jquery-1.11.1.min.js" type="text/javascript"></script>
+    <script src="/Themes/Jquery/jquery.cityselect.min.js"></script>
+    <script src="/control/delegateinquiry_mpsi.js?v=1.3"></script>
+    <script language="javascript">
+        $(function () {
+            $("a[data-field='directsale']").click(function () {
+                if (parseInt($("#toreagentmall").val()) > 0) {
+                    $(this).attr("href", "https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=" + $("#toreagentmall").attr("data-cbnumber")).attr(" data-go-caigou", "true");
+                } else {
+                    $(this).attr("href", "https://www.caigoubang.com.cn").attr("data-go-caigou", "true");
+                }
+            });
+        })
+        function showMsgDetail(URL) {
+            window.open(URL, "", "width=770,height=500,top=180,left=120,toolbar=no, menubar=no, scrollbars=yes, resizable=no,location=no, status=yes");
+        }
+        function showMsgDetailNew(URL) {
+            window.open(URL, "", "width=400,height=500,top=180,left=240,toolbar=no, menubar=no, scrollbars=yes, resizable=no,location=no, status=yes");
+        }
+        var flag = false;
+        function setpicWH(ImgD, w, h) {
+            var image = new Image();
+            image.src = ImgD.src;
+            if (image.width > 0 && image.height > 0) {
+                flag = true;
+                if (image.width / image.height >= w / h) {
+                    if (image.width > w) {
+                        ImgD.width = w;
+                        ImgD.height = (image.height * w) / image.width;
+                        ImgD.style.display = "block";
+                    } else {
+                        ImgD.width = image.width;
+                        ImgD.height = image.height;
+                        ImgD.style.display = "block";
+                    }
+                }
+                else {
+                    if (image.height > h) {
+                        ImgD.height = h;
+                        ImgD.width = (image.width * h) / image.height;
+                        ImgD.style.display = "block";
+                    } else {
+                        ImgD.width = image.width;
+                        ImgD.height = image.height;
+                        ImgD.style.display = "block";
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="/control/structured3d.js"></script>
+    
+    <div class="header">
+
+        <p class="rtd">ChemicalBook &gt;&gt; <a href="SearchList.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;keywordType=A1&amp;LanguageStr=CN" id="ContentPlaceHolder1_A1" target="_blank">谷歌</a> | <a href="SearchList.aspx?keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;keywordType=A2&amp;LanguageStr=CN" id="ContentPlaceHolder1_A2" target="_blank">百度</a> | <a href="http://search.china.alibaba.com/selloffer/k-%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride_n-y.html" id="ContentPlaceHolder1_A3" target="_blank">阿里巴巴</a> | <a href="http://china.chemnet.com/product/search.cgi?type=word&amp;f=plist&amp;terms=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride" id="ContentPlaceHolder1_A4" target="_blank">化工网</a> | <a href="http://www.search.hc360.com/seinterface.cgi?word=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;ind=&amp;price=&amp;date=" id="ContentPlaceHolder1_A5" target="_blank">慧聪网</a> | <a href="SearchList.aspx?keyword=%255b2-(4-fluorophenyl)-2-oxoethyl%255dazanium%2bchloride&amp;keywordType=A6&amp;LanguageStr=CN" id="ContentPlaceHolder1_A6" target="_blank">必应</a> | <a href="SearchList.aspx?keyword=%255b2-(4-fluorophenyl)-2-oxoethyl%255dazanium%2bchloride&amp;keywordType=A7&amp;LanguageStr=CN" id="ContentPlaceHolder1_A7" target="_blank">搜狗</a> | <a href="SearchList.aspx?keyword=%255b2-(4-fluorophenyl)-2-oxoethyl%255dazanium%2bchloride&amp;keywordType=A8&amp;LanguageStr=CN" id="ContentPlaceHolder1_A8" target="_blank">有道</a> | <a href="http://www.soso.com/q?w=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride" id="ContentPlaceHolder1_A9" target="_blank">腾讯</a></p>
+
+        <p class="summary">
+            <span id="ContentPlaceHolder1_LabelSummary">Results <b>1 - 10</b> of <b>110149</b> for <b>[2-(4-fluorophenyl)-2-oxoethyl]azanium chloride</b>. (0.3558864 seconds)</span>
+        </p>
+
+    </div>
+    <table style="background-color: #FFF;" cellspacing="0" cellpadding="0" width="100%" border="0">
+        <tbody><tr>
+            <td valign="top">
+                <table width="100%" align="left">
+                    <tbody><tr>
+                        <td>
+                            
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/GIF/456-00-8.gif" onload="setpicWH(this,140,90)" width="133" height="83" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB5172155" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/MOL/456-00-8.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB5172155" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB5172155</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB5172155&amp;postData3=CN&amp;SYMBOL_Type=A');">ΐ-(4-fluorophenyl)-2-oxoethyl]azanium chloride</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB5172155&amp;postData3=CN&amp;SYMBOL_Type=D');">2-氨基-4'-氟苯乙酮盐酸盐</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C8H9ClFNO</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>189.61</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>456-00-8</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB5172155&amp;urlType=1">5级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB5172155">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB5172155">国内供应商(45)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB5172155">国外供应商(37)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB5172155.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB5172155">MSDS(1)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial;" data-field="ReagentMall" data-reagentmallcount="21">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB5172155" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/20180601/GIF/454219-12-6.gif" onload="setpicWH(this,140,90)" width="140" height="73" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB63864313" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/20180601/MOL/454219-12-6.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB63864313" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB63864313</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB63864313&amp;postData3=CN&amp;SYMBOL_Type=A');">(Cyclopropylmethyl)sulfamoyl Chloride</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB63864313&amp;postData3=CN&amp;SYMBOL_Type=D');">(Cyclopropylmethyl)sulfamoylChloride</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C4H8ClNO2S</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>169.63</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>454219-12-6</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB63864313&amp;urlType=1">4级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB63864313">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB63864313">国内供应商(2)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB63864313">国外供应商(0)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB63864313.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB63864313">MSDS(0)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial;" data-field="ReagentMall" data-reagentmallcount="1">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB63864313" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="images/default.jpg" onload="setpicWH(this,140,90)" height="90" width="122" style="display: block;">
+                                                <br>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB85740516</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB85740516&amp;postData3=CN&amp;SYMBOL_Type=A');">Magnesium Chloride (MgCl)</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB85740516&amp;postData3=CN&amp;SYMBOL_Type=D');"> </a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td> </td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td> </td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td> </td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB85740516&amp;urlType=1">4级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB85740516">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB85740516">国内供应商(10)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB85740516">国外供应商(0)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB85740516.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB85740516">MSDS(0)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB85740516" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="images/default.jpg" onload="setpicWH(this,140,90)" height="90" width="122" style="display: block;">
+                                                <br>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB5943478</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB5943478&amp;postData3=CN&amp;SYMBOL_Type=A');">ANHYDROUS ALUMINIUM CHLORIDE</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB5943478&amp;postData3=CN&amp;SYMBOL_Type=D');">无水氟化铝</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td> </td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td> </td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td> </td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB5943478&amp;urlType=1">5级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB5943478">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB5943478">国内供应商(3)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB5943478">国外供应商(1)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB5943478.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB5943478">MSDS(0)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB5943478" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/GIF/95037-48-2.gif" onload="setpicWH(this,140,90)" width="118" height="49" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB4748115" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/MOL/95037-48-2.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB4748115" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB4748115</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB4748115&amp;postData3=CN&amp;SYMBOL_Type=A');">1-ACETYLISONIPECOTOYL CHLORIDE</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB4748115&amp;postData3=CN&amp;SYMBOL_Type=D');"> </a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C8H12ClNO2</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>189.64</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>95037-48-2</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB4748115&amp;urlType=1">5级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB4748115">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB4748115">国内供应商(3)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB4748115">国外供应商(20)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB4748115.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB4748115">MSDS(1)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB4748115" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/GIF/40793-68-8.gif" onload="setpicWH(this,140,90)" width="101" height="74" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB6438098" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/MOL/40793-68-8.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB6438098" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB6438098</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB6438098&amp;postData3=CN&amp;SYMBOL_Type=A');">(+/-)-1-METHOXY-1-(TRIFLUOROMETHYL)PHENYLACETYL CHLORIDE</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB6438098&amp;postData3=CN&amp;SYMBOL_Type=D');">(+/-)-1-甲氧基-1-(三氟甲基)苯基乙酰氯</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C10H8ClF3O2</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>252.62</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>40793-68-8</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB6438098&amp;urlType=1">4级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB6438098">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB6438098">国内供应商(3)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB6438098">国外供应商(10)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB6438098.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB6438098">MSDS(1)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB6438098" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/GIF/138863-74-8.gif" onload="setpicWH(this,140,90)" height="90" width="84" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB8363608" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/MOL/138863-74-8.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB8363608" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB8363608</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB8363608&amp;postData3=CN&amp;SYMBOL_Type=A');">1,2-NAPHTHOQUINONE-2-DIAZIDO-5-SULFONYL CHLORIDE</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB8363608&amp;postData3=CN&amp;SYMBOL_Type=D');">2－重氮－1－萘酚－5－磺酰氯</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C10H6ClNO3S</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>255.68</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>138863-74-8</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB8363608&amp;urlType=1">4级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB8363608">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB8363608">国内供应商(7)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB8363608">国外供应商(5)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB8363608.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB8363608">MSDS(1)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB8363608" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/20150408/GIF/113485-46-4.gif" onload="setpicWH(this,140,90)" height="90" width="100" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB42736815" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/20150408/MOL/113485-46-4.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB42736815" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB42736815</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB42736815&amp;postData3=CN&amp;SYMBOL_Type=A');">3,5-Dichloro-4-Methylbenzoyl chloride</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB42736815&amp;postData3=CN&amp;SYMBOL_Type=D');">3,5-Dichloro-4-Methylbenzoyl chloride</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C8H5Cl3O</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>223.48</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>113485-46-4</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB42736815&amp;urlType=1">3级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB42736815">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB42736815">国内供应商(7)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB42736815">国外供应商(1)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB42736815.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB42736815">MSDS(1)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB42736815" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/20200611/GIF/13105-16-3.gif" onload="setpicWH(this,140,90)" width="140" height="83" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB38197273" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/20200611/MOL/13105-16-3.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB38197273" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB38197273</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB38197273&amp;postData3=CN&amp;SYMBOL_Type=A');">1-Butanesulfonyl chloride, 3-chloro-</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB38197273&amp;postData3=CN&amp;SYMBOL_Type=D');">NULL</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C4H8Cl2O2S</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>191.08</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>13105-16-3</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB38197273&amp;urlType=1">3级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB38197273">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB38197273">国内供应商(1)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB38197273">国外供应商(0)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB38197273.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB38197273">MSDS(0)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial;" data-field="ReagentMall" data-reagentmallcount="2">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB38197273" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                                    <table class="mid">
+                                        <tbody><tr>
+                                            <td class="productimg">
+                                                
+                                                
+                                                <img alt="结构式" src="CAS/20211123/GIF/34185-21-2.gif" onload="setpicWH(this,140,90)" width="140" height="56" style="display: block;">
+                                                <br>
+                                                
+                                                <div class="box3d">
+                                                    <a data-btn-3d="true" data-cbn="CB410331365" data-mode="3d" href="javascript:void(0);">3D</a>
+                                                    
+                                                    <a href="CAS/20211123/MOL/34185-21-2.mol">Mol</a>
+                                                    <a href="/StructuredSearch.htm?cbn=CB410331365" target="_blank">相似结构</a>
+                                                </div>
+                                                
+                                            </td>
+                                            <td>
+                                                <table class="mbox" id="mbox">
+                                                    <tbody><tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">CBNumber：</font></td>
+                                                        <td data-field="cbnumber">CB410331365</td>
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">英文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB410331365&amp;postData3=CN&amp;SYMBOL_Type=A');">Phenothiazin-5-ium, 3,7-bis(methylamino)-, chloride (1:1)</a></td>
+
+                                                        
+                                                    </tr>
+                                                    <tr>
+                                                        
+                                                        <td width="90px" align="right"><font color="#cccccc">中文名称：</font></td>
+                                                        <td class="rtd"><a class="blue" onclick="blur();showMsgDetail('ProductSynonyms.aspx?CBNumber=CB410331365&amp;postData3=CN&amp;SYMBOL_Type=D');">天青D</a></td>
+
+                                                        
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MF：</font></td>
+                                                        <td>C14H14ClN3S</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">MW：</font></td>
+                                                        <td>291.8</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">CAS：</font></td>
+                                                        <td>34185-21-2</td>
+                                                    </tr>
+                                                    
+                                                    <tr>
+                                                        <td width="90px" align="right"><font color="#cccccc">Book指数：</font></td>
+                                                        <td><a class="bookzs" href="/BookData.htm?SearchValue=CB410331365&amp;urlType=1">3级</a></td>
+                                                    </tr>
+                                                    
+                                                </tbody></table>
+                                            </td>
+                                            <input type="hidden" id="hidhost" value="0" data-host="https://wkx.caigoubang.com.cn" style="">
+                                            <td class="sbox" style="font-size: 10pt;">
+                                                
+                                                <ul class="actionspro" id="actionpro" data-cbnumber="CB410331365">
+                                                    <li>
+                                                        <a target="_blank" href="/productlist.aspx?cbn=CB410331365">国内供应商(4)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductListGWGYS.aspx?cbn=CB410331365">国外供应商(0)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="/ProductChemicalPropertiesCB410331365.htm">化学性质 </a>
+                                                    </li>
+                                                    <li>
+                                                        <a target="_blank" href="http://msds.chemicalbook.com/Search?keyword=CB410331365">MSDS(0)</a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <li style="border: none; display: none;" data-field="ReagentMall" data-reagentmallcount="0">
+                                                        
+                                                        <a class="bookMallA" target="_blank" href="https://www.caigoubang.com.cn/DirectSalesProductList.aspx?cbn=CB410331365" data-module="BookMallImmediately" data-two-module="CN" data-three-module="现货商城" data-page-url="Search">
+                                                            
+                                                            立即订购
+                                                            <img src="img/cukx.png" style="width: 20px; height: 20px; float: right;" alt="cukx">
+                                                        </a>
+                                                        
+                                                    </li>
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                    
+                                                    
+                                                    <!-- ReagentCustomHtml  -->
+                                                </ul>
+                                                
+                                            </td>
+                                        </tr>
+
+                                        
+                                    </tbody></table>
+                                
+                        </td>
+                    </tr>
+                    
+                    <tr>
+
+                        
+                        <td align="center" style="font-size: 12pt;">
+                            
+                            <p class="paging">
+                                Result page
+                                    
+                                            <b>1</b>
+                                        
+                                            <a href="Search.aspx?_s=&amp;keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=10">2</a>
+                                        
+                                            <a href="Search.aspx?_s=&amp;keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=20">3</a>
+                                        
+                                            <a href="Search.aspx?_s=&amp;keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=30">4</a>
+                                        
+                                            <a href="Search.aspx?_s=&amp;keyword=%5b2-(4-fluorophenyl)-2-oxoethyl%5dazanium+chloride&amp;start=40">5</a>
+                                        
+                            </p>
+                            
+                           
+                        </td>
+                        
+                    </tr>
+                    <tr>
+                        <td align="center"></td>
+                    </tr>
+                </tbody></table>
+            </td>
+            <td width="160" valign="top">
+
+                <div class="show"><a href="../UserProfile/BuyAds.aspx?AdsCode=10">我要显示在这里</a></div>
+                <div class="img_list">
+                    
+                    
+                    <a href="https://www.3s-tech.net/?chembook" target="_blank">
+                        <img src="https://img.chemicalbook.com/images/shanshi.gif?v=1.1" alt="" title="" data-module="Advertising" data-two-module="Seach页面广告" data-three-module="善施" data-four-module="shanshi" data-page-url="Search页面" data-key-value1="https://www.3s-tech.net/?chembook"></a>
+                    <a href="https://www.aladdin-e.com/" target="_blank">
+                        <img src="https://img.chemicalbook.com/images/adv-aladdin.gif?v=1.7" alt="" title="" data-module="Advertising" data-two-module="Seach页面广告" data-three-module="阿拉丁" data-four-module="aladdin" data-page-url="Search页面" data-key-value1="https://www.aladdin-e.com/"></a>
+                    <a href="https://www.x-labseek.com/" target="_blank">
+                        <img src="https://img.chemicalbook.com/images/20225592737664.gif?v=1.3.0" alt="" title="" data-module="Advertising" data-two-module="Seach页面广告" data-three-module="迈瑞尔" data-four-module="meryer" data-page-url="Search页面" data-key-value1="https://www.meryer.com/cn/index/"></a>
+                    <a href="https://www.sigmaaldrich.cn/CN/zh" target="_blank">
+                        <img src="https://img.chemicalbook.com/images/aldrich.gif" alt="" title="" data-module="Advertising" data-two-module="Seach页面广告" data-three-module="默克" data-four-module="Merck" data-page-url="Search页面" data-key-value1="https://www.sigmaaldrich.cn/CN/zh"></a>
+                    <a href="http://www.shyuanye.com" target="_blank">
+                        <img src="https://img.chemicalbook.com/images/shyuanye1.jpg?v=1.2" alt="" title="" data-module="Advertising" data-two-module="Seach页面广告" data-three-module="源叶" data-four-module="shyuanye" data-page-url="Search页面" data-key-value1="http://www.shyuanye.com"></a>
+                    
+                    
+                    
+                    
+                    <a href="https://www.shruji.com/" target="_blank">
+                        <img src="https://img.chemicalbook.com/images/RJ.gif" alt="" title="" data-module="Advertising" data-two-module="Seach页面广告" data-three-module="如吉生物科技" data-four-module="shruji" data-page-url="Search页面" data-key-value1="https://www.shruji.com/"></a>
+                    
+                    
+                    
+                </div>
+                
+                <!--<span id="_ctl0_ContentPlaceHolder1_AdDetailA"></span>-->
+            </td>
+        </tr>
+    </tbody></table>
+    
+    <div class="shadow" data-submit-success-box="true" style="display: none"></div>
+    <div class="pointw" data-submit-success-box="true" style="display: none">
+        <a class="ptc" href="javascript:void(0);" data-submit-success-box-close="true">×</a>
+        <div class="mimg">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 1024 1024">
+                <path d="M460.992 785.536a47.872 47.872 0 0 1-33.984-14.08L229.44 573.888a48.0128 48.0128 0 1 1 67.904-67.904l163.648 163.648 418.048-418.112c18.752-18.752 49.152-18.752 67.968 0a48.0128 48.0128 0 0 1 0 67.904l-452.032 452.032a47.872 47.872 0 0 1-33.984 14.08zM512 1024c-282.304 0-512-229.696-512-512S229.696 0 512 0c100.736 0 198.208 29.248 281.856 84.48a36.6016 36.6016 0 0 1 10.368 50.688 36.6016 36.6016 0 0 1-50.688 10.368c-71.68-47.36-155.264-72.384-241.536-72.384-241.984 0-438.848 196.864-438.848 438.848 0 241.984 196.864 438.848 438.848 438.848 241.984 0 438.848-196.864 438.848-438.848 0-15.296-0.768-30.656-2.368-45.696a36.5312 36.5312 0 0 1 32.64-40.128 36.5312 36.5312 0 0 1 40.128 32.64c1.792 17.536 2.752 35.456 2.752 53.248 0 282.24-229.696 511.936-512 511.936z" fill="#77D135"></path></svg>
+        </div>
+        <div class="mjf" style="color: #77D135">提交成功</div>
+        <div class="mjs">稍后会有客服联系您！</div>
+        <span class="ovb" data-submit-success-box-ok="true">确定</span>
+    </div>
+
+    <!--隐藏层,用于显示动态数据-->
+    <div id="dynamicDiv" onmouseover="endTimer();" onmouseout="setHidden();"></div>
+
+    <script type="text/javascript">
+        $(function () {
+            var imgField = $('#J_imgList');
+            var imgList = $('#J_imgList>li');
+
+            var imgFieldMeryer = $('#J_imgList_meryer');
+            var imgListMeryer = $('#J_imgList_meryer>li');
+
+            var N = 0;//图片初始索引
+            var P = 1;//屏初始索引
+            var goFun = null;
+
+            var NMeryer = 0;//图片初始索引
+            var PFunMeryer = 1;//屏初始索引
+            var goFunMeryer = null;
+
+
+            var turnPage = 2;//每屏显示数
+            var T = 3000;//切换间隔时间
+            var turnT = 300;//animate时间
+
+            var turnTMeryer = 300;//animate时间
+            var TMeryer = 3000;//切换间隔时
+
+            //初始图片区域高度与标题区域宽度
+            imgField.height(imgList.size() * imgList.height());
+            imgFieldMeryer.height(imgListMeryer.size() * imgListMeryer.height());
+
+
+            //初始自动切换
+            GO();
+            //GOMeryer();
+            //自动切换
+            function GO() {
+                imgField.stop().animate({
+                    marginTop: -N * (imgList.height())
+                }, turnT);
+
+
+                N++;
+                //console.log(N)
+                N = N >= imgList.size() ? 0 : N;
+                P = Math.ceil(N / turnPage);
+                goFun = setTimeout(GO, T);
+            }
+            function GOMeryer() {
+                imgFieldMeryer.stop().animate({
+                    marginTop: -NMeryer * (imgListMeryer.height())
+                }, turnTMeryer);
+
+
+                NMeryer++;
+                //console.log(N)
+                NMeryer = NMeryer >= imgListMeryer.size() ? 0 : NMeryer;
+                PFunMeryer = Math.ceil(NMeryer / turnPage);
+                goFunMeryer = setTimeout(GOMeryer, TMeryer);
+            }
+
+
+            $('[data-field="ReagentMall"]').each(function () {
+                var c = $(this).attr('data-reagentmallcount');
+                if (c > 0) {
+                    $(this).show();
+                }
+            });
+        });
+
+    </script>
+
+
+    
+    <div class="FloatWindow">
+        <div class="cb-toolbar-panels" id="dv_qq" style="right: -270px;">
+            <h3 class="cb-tbar-panel-header">
+                <em class="title">咨询客服</em>
+                <i class="close" data-field="close"></i>
+            </h3>
+            <!--联系电话-->
+            <div class="cb-tbar-panel-main" style="height: 94%; overflow: auto">
+                <div style="margin-bottom: 40px">
+                    <div class="customer-card">
+                        <h2>010-86108875</h2>
+                        <p>工作日：8：30-17：30</p>
+                    </div>
+                </div>
+                <div class="markerBox">
+                    <p class="M-1">推广咨询：</p>
+                    <!--<p class="M-2">400-158-6606<span>转</span>1</p>-->
+                    <span class="WeCom">
+                        <img src="/UserProfile/PublishProduct/Images/QRCode/weiliqin.jpg">魏丽琴</span>
+                    <span class="WeCom">
+                        <img src="/UserProfile/PublishProduct/Images/QRCode/liujialu.jpg">刘珈鹭</span>
+                    <span class="WeCom">
+                        <img src="/UserProfile/PublishProduct/Images/QRCode/sunjingli.jpg">孙井莉</span>
+                    <span class="WeCom">
+                        <img src="/UserProfile/PublishProduct/Images/QRCode/lvgaojie.jpg">吕高杰</span>
+                    <span class="WeCom">
+                        <img src="/UserProfile/PublishProduct/Images/QRCode/weiqiancheng.jpg">魏虔诚</span>
+
+
+                </div>
+                <div class="markerBox">
+                    <p class="M-1">采购咨询：</p>
+                    <p class="M-2">010-86108875</p>
+                    <span class="WeCom">
+                        <img src="/UserProfile/PublishProduct/Images/QRCode/huangying.jpg">黄颖</span>
+                </div>
+
+            </div>
+            <!--以下是右侧浮动广告-->
+            <div class="RBBox" style="bottom: 300px" data-field="float_menu">
+                
+                <div class="get-Coupon-box" style="display: none"><i class="get-Coupon" data-field="coupon_menu"></i><i data-field="float_coupon_icon_close" class="close-org"></i></div>
+                <!--<div class="RBBox1"><a data-field="coupon_menu" style="cursor: pointer;" class="yhq" title="优惠券" data-value="close"></a></div>-->
+                <div class="RBBox1">
+                    <a class="User" href="/UserProfile/PurchaseHelper/Purchases/InquiryManager.aspx" target="_blank">我的账户
+                     
+                    </a>
+                </div>
+                <div class="RBBox1">
+                    <a class="buy" id="a_temp_delegate" href="javascript:void(0)" data-sigin="false" data-productname="" data-cas="" data-delegate-purchase="true" data-cbnumber="" data-source="ProductListFloat">立即询价</a>
+                </div>
+                <div class="RBBox1">
+                    <a class="qr-code" title="微信公众号">
+                        <div class="code" name="publicRQCodeDiv">
+                            <p>
+                                扫码关注 微信交易<br>
+                                方便买 更好卖
+                            </p>
+                        </div>
+                        <div class="code" style="background-image: none; display: none;" name="RQCodeDiv">
+                            <img name="RQCode" width="100%">
+                            <p style="padding-top: 0; margin: 0">
+                                扫码关注 微信交易<br>
+                                方便买 更好卖
+                            </p>
+                        </div>
+                    </a>
+                </div>
+                <div class="RBBox1">
+                    <a class="Tel" title="客服电话"></a>
+                </div>
+            </div>
+            <!--以上是右侧浮动广告-->
+            <!--以下是右侧浮动广告-->
+            <div class="RBBox" style="" data-field="float_menu">
+                <div class="get-Coupon-box" style="display: none"><i class="get-Coupon" data-field="coupon_menu"></i><i data-field="float_coupon_icon_close" class="close-org"></i></div>
+                
+                <div class="RBBox1"><a class="Toprb" href="#Top">返回顶部</a></div>
+            </div>
+            <!--以上是右侧浮动广告-->
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(function () {
+            $("#dv_qq").on("click", ".close", function () {
+                $("#dv_qq").animate({ right: -270 });
+            });
+
+            $("#dv_qq").on("click", ".Tel", function () {
+                $("#dv_qq .dv_qq").hide();
+                $("#dv_qq .dv_tel").show();
+                $("#dv_qq").animate({ right: 0 });
+            });
+            $("#dv_qq").on("click", ".QQ", function () {
+                $("#dv_qq .dv_tel").hide();
+                $("#dv_qq .dv_qq").show();
+                $("#dv_qq").animate({ right: 0 });
+            });
+            $("body").click(function (e) {
+                var dv = $(e.target).closest("#dv_qq");
+                if (dv.length <= 0) {
+                    if ($("#dv_qq")[0].style.right == "0px") {
+                        $("#dv_qq").animate({ right: -270 });
+                    }
+
+                }
+            });
+            //$.post("/Handler/CheckUserIsBindWinXin.ashx", {}, function (result) {
+            //    if (result) {
+            //        $("[name='publicRQCodeDiv']").hide();
+            //        $("[name='RQCodeDiv']").show().find("img").attr("src", result);
+            //    }
+            //    else {
+            //        $("[name='publicRQCodeDiv']").show();
+            //        $("[name='RQCodeDiv']").hide();
+            //    }
+            //}, "text");
+        })
+    </script>
+
+    <script type="text/javascript">
+        $(function () {
+            var win = $(".win");
+            var links = $(".title a");
+            var float = $(".float");
+            var divs = $(".ZhiS div");
+            var num1 = 0;
+            var num2 = 0;
+            win.hover(function () {
+                $(".leftB,.rightB").css("display", "block");
+            }, function () {
+                $(".leftB,.rightB").css("display", "none");
+            });
+            $(".leftB").click(function () {
+                divs.finish();
+                float.stop(true);
+                var temp = num1;
+                num1--;
+                if (num1 == -1) {
+                    num1 = 1;
+                }
+                divs.eq(num1).css("left", 700).animate({ left: 0 });
+                divs.eq(temp).animate({ left: -700 });
+                links.css("color", "#009797");
+                float.animate({ left: links.eq(num1).position().left })
+                links.eq(num1).css("color", "#fff");
+            });
+            $(".rightB").click(function () {
+                divs.finish();
+                float.stop(true);
+                var temp = num1;
+                num1++;
+                if (num1 == 2) {
+                    num1 = 0;
+                }
+                divs.eq(num1).css("left", -700).animate({ left: 0 });
+                divs.eq(temp).animate({ left: 700 });
+                links.css("color", "#009797");
+                float.animate({ left: links.eq(num1).position().left })
+                links.eq(num1).css("color", "#fff");
+            });
+            links.hover(function () {
+                //
+                divs.finish();
+                float.stop(true);
+                links.css("color", "#009797");
+                var that = $(this);
+                var lefts = $(this).position().left;
+                float.animate({ left: lefts }, function () {
+                    that.css("color", "#fff");
+                })
+
+            }, function () {
+
+            })
+        })
+    </script>
+    
+
+        </div>
+    </form>
+    <div class="clear"></div>
+    <div class="foot">
+        <ul>
+            <li class="pad_top_5px">
+                <a rel="nofollow" href="/ProductIndex.aspx">主页</a> | 
+                          <a rel="nofollow" href="/AboutUs.aspx">关于我们</a> | 
+		<a rel="nofollow" href="/UserProfile/VIPInfo.aspx">企业会员服务</a> | 
+		<a rel="nofollow" href="/UserProfile/BuyAds.aspx">广告业务</a> | 
+		<a rel="nofollow" href="/ContactUS.aspx">联系我们</a> | 
+		<a rel="nofollow" href="/indexCN.aspx">旧版入口</a> | 
+		<a rel="nofollow" href="/ProductMSDSList_0.htm">中文MSDS</a> | 
+		<a rel="nofollow" href="/ShowAllProductByIndexID_CAS_16_0.htm">CAS Index</a> | 
+		<a rel="nofollow" href="/CASDetailList_0.htm">常用化学品CAS列表</a> | 
+		<a rel="nofollow" href="/ChemicalProductsList_0.htm">化工产品目录</a> | 
+		<a rel="nofollow" href="/ShowAllNewProductList_0.htm">新产品列表</a> | 
+        
+                <a rel="nofollow" href="/News/TopicsSummary.htm" target="_blank">专题集</a> |
+                        <a rel="nofollow" href="https://hscode.chemicalbook.com">HS海关编码</a>
+                <br>
+                <a rel="nofollow" href="https://msds.chemicalbook.com">MSDS查询</a> | <a rel="nofollow" href="/ProductCategoryAll.htm">产品厂家与价格库</a> | <a rel="nofollow" href="/license.html">营业执照公示</a>
+            </li>
+                    <li>Copyright © 2016-2023 ChemicalBook  版权所有 | <a href="https://beian.miit.gov.cn/" target="_blank">京ICP备07040585号</a> | <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802032676">京公网安备 11010802032676号</a></li>
+                    <li><a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">互联网增值电信业务经营许可证：京ICP证150597号</a> | （京)网药械信息备字（2025）第00155号 | <a href="/dengbaozhengshu.jpg" rel="nofollow" target="_blank">信息系统安全等级保护备案证明（三级）</a> | <a rel="nofollow" href="/license.html" target="_blank">营业执照公示</a></li>
+                    <li><span style="text-decoration: underline;">本网站展示的所有产品仅用于工业应用或者科学研究等非医疗目的,不可用于人类或动物的临床诊断或者治疗,非药用,非食用。<br>
+  根据相关法律法规和本站规定，单位或个人购买相关危险物品应取得有效的资质、资格条件。</span><br>参考<a href="/应急管理部等多部门关于加强互联网销售危险化学品安全管理的通知.pdf" target="_blank" rel="nofollow">《应急管理部等多部门关于加强互联网销售危险化学品安全管理的通知 (应急〔2022〕119号)》</a>和<a href="/六部门联合发布互联网危险物品信息发布管理规定.pdf" target="_blank" rel="nofollow">《互联网危险物品信息发布管理规定》</a></li>
+        </ul>
+
+    </div>
+    <a></a>
+    
+    <link href="/CSS/select3.css" rel="stylesheet" type="text/css">
+    <script src="/Themes/Jquery/jquery-ui.min.js" type="text/javascript"></script>
+    <script src="/Themes/Jquery/jquery.extend.js?version=1.0.0" type="text/javascript"></script>
+    <script src="/Themes/Jquery/jquery.cityselect.min.js" type="text/javascript"></script>
+    
+    <script src="/UserProfile/PurchaseHelper/Js/jquery.productCas.js" type="text/javascript"></script>
+    <script src="/control/newcustvisitinfo.js?v=1.9" type="text/javascript"></script>
+    <script src="/control/login.js?version=1.1.1" type="text/javascript"></script>
+    <script src="/control/fastregister.js?version=1.1.2" type="text/javascript"></script>
+    <script src="/control/delegateinquiry.js?version=2.0.7" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("input[id$='SearchBtn']").unbind().click(function () {
+                if ($("[data-module='SearchType']").length > 0) {
+                    $("[data-module='SearchType']").attr("data-search-value", $(":text[id$='Keywords']").val());
+                }
+                if ($(".dangerbox") == undefined || $(".dangerbox").html() == undefined || $(".dangerbox").html() == '') {
+                    var searchType = $("[data-searchtype='true'] [data-searchtype-input='true']").val();
+                    if (searchType == "supply") {
+                        window.location.href = "/ProductList.aspx?kwd=" + encodeURIComponent($(":text[id$='Keywords']").val()), !0;
+                    } else {
+                        window.location.href = "/Search.aspx?_s=&keyword=" + encodeURIComponent($(":text[id$='Keywords']").val()), !0;
+                    }
+                } else {
+                    LoginIn();
+                }
+            })
+            $(":text[id$='Keywords']").bind('keyup', function (event) {
+                if (event.keyCode == "13") {
+                    //回车执行查询
+                    $('#SearchBtn').click();
+                } else {
+                    if ($("[data-module='SearchType']").length > 0) {
+                        $("[data-module='SearchType']").attr("data-search-value", $(this).val());
+                    }
+                }
+            });
+            $("[data-searchtype='true']").on("click", "ul li", function () {
+                var type = $(this).attr("data-val");
+                var txt = $(this).text();
+                $(this).closest("[data-searchtype='true']").find(".focus-key .center-ib .keytext").text(txt);
+                $(this).closest("[data-searchtype='true']").find('[data-searchtype-input="true"]').val(type);
+                //data-two-module="" data-three-module=""
+                if ($("[data-module='SearchType']").length > 0) {
+                    $("[data-module='SearchType']").attr("data-two-module", type);
+                }
+            });
+        });
+
+    </script>
+
+
+</body></html>

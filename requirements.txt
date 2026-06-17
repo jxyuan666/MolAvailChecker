@@ -1,0 +1,5 @@
+browser-use
+playwright
+pubchempy
+requests
+pillow
