@@ -25,14 +25,14 @@ mw_avai/
 avai_img/
 retry_blocked_inplace_test/
 
-buse/output/
-buse/output_*/
-buse/buse/
-buse/__pycache__/
-buse/README.md
-buse/batch_chemicalbook_browser_lookup.py
-buse/repair_existing_chemicalbook_results.py
-buse/retry_blocked_fast_inplace.py
+src/output/
+src/output_*/
+src/buse/
+src/__pycache__/
+src/README.md
+src/batch_chemicalbook_browser_lookup.py
+src/repair_existing_chemicalbook_results.py
+src/retry_blocked_fast_inplace.py
 
 *.png
 *.html

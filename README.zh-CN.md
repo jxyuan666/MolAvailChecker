@@ -10,7 +10,7 @@
 
 ```text
 chemicalbook-availability/
-|-- buse/
+|-- src/
 |   |-- batch_smiles_availability_lookup.py      # 主批处理脚本
 |   |-- chemicalbook_screenshot_qwen_test.py     # fast 模式后端，Playwright 固定检索
 |   |-- chemicalbook_browser_use_agent.py        # browser-use + Qwen agent 后端
@@ -27,6 +27,14 @@ chemicalbook-availability/
 ```
 
 建议 GitHub 只上传源码、README、requirements 和小型示例输入。运行产生的 `row_*/result.json`、截图、HTML 和大目录建议放在 `.gitignore` 中。
+
+## 脚本说明
+
+- `src/batch_smiles_availability_lookup.py`：主批处理入口。读取 CSV 的 `smiles` 列，按行调用指定后端，写出 `row_*/result.json`、截图、HTML 和 `batch_summary.json`，并支持对 `blocked=true` 行按轮次自动重跑。
+- `src/chemicalbook_screenshot_qwen_test.py`：fast 模式后端。用 PubChem 将 SMILES 解析为 CAS 或 IUPAC Name，用 Playwright 固定流程检索 ChemicalBook，截图并解析页面，判断精确匹配和供应商数量，也可选择调用 Qwen 视觉模型辅助看图。
+- `src/chemicalbook_browser_use_agent.py`：SiliconFlow/Qwen 的 browser-use agent 后端。保留由视觉模型控制浏览器的旧方案，用于需要 agent 自动操作页面并返回结构化 JSON 的场景。
+- `src/chemicalbook_browser_use_agent_google.py`：Google/Gemini 的 browser-use agent 后端。功能与 Qwen agent 后端一致，但使用 Gemini 相关 API key 和模型配置。
+- `src/draw_molecule_grid.py`：分子绘图工具。读取分子 CSV，用 RDKit 绘制带方框的分子结构网格图，支持 CID 标注和 `--scaler x*y` 控制每张图的排列规模。
 
 ## 输入文件
 
@@ -64,7 +72,7 @@ $env:SILICONFLOW_MODEL="Qwen/Qwen3-VL-30B-A3B-Instruct"
 推荐优先使用 fast 模式。该模式由 Playwright 固定执行打开网页、关闭弹窗、输入查询词、点击搜索、截图和解析页面，不让模型控制浏览器。
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\example\input\mw-filter-example.csv `
   --column smiles `
   --output-root .\example\output `
@@ -140,7 +148,7 @@ blocked=false 且 exact_match_en=false
 正式批量查询建议使用：
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\mw_avai `
@@ -152,7 +160,7 @@ python .\buse\batch_smiles_availability_lookup.py `
 如果需要让 Qwen 只看一次截图辅助判断，可以加：
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\mw_avai `
@@ -169,7 +177,7 @@ agent 模式使用 browser-use 和视觉模型控制浏览器，速度比 fast �
 Qwen 后端：
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\agent_batch `
@@ -182,7 +190,7 @@ python .\buse\batch_smiles_availability_lookup.py `
 Gemini 后端：
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\agent_batch_google `
@@ -199,7 +207,7 @@ python .\buse\batch_smiles_availability_lookup.py `
 低速稳定运行示例：
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\mw_avai `
@@ -215,7 +223,7 @@ python .\buse\batch_smiles_availability_lookup.py `
 从 CSV 生成带 CID 标注的分子结构网格图：
 
 ```powershell
-python .\buse\draw_molecule_grid.py `
+python .\src\draw_molecule_grid.py `
   --input-csv .\mw_filter_candidate.csv `
   --output-dir .\outputs\figures `
   --scaler 5*4 `
@@ -228,7 +236,7 @@ python .\buse\draw_molecule_grid.py `
 
 ```powershell
 # 1. 批量查询可购买性
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\example\input\mw-filter-example.csv `
   --column smiles `
   --output-root .\example\output `
@@ -237,7 +245,7 @@ python .\buse\batch_smiles_availability_lookup.py `
   --workers 1
 
 # 2. 对筛选后的分子绘图
-python .\buse\draw_molecule_grid.py `
+python .\src\draw_molecule_grid.py `
   --input-csv .\mw_filter_candidate.csv `
   --output-dir .\example\output\figures `
   --scaler 5*4

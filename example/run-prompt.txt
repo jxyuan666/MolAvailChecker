@@ -1,6 +1,6 @@
 Run the example batch lookup from the project root:
 
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\example\input\mw-filter-example.csv `
   --column smiles `
   --output-root .\example\output `

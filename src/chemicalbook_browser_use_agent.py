@@ -395,7 +395,7 @@ def resolve_output_path(value):
     path = Path(value)
     if path.is_absolute():
         return path
-    if len(path.parts) >= 2 and path.parts[0].lower() == "available" and path.parts[1].lower() == "buse":
+    if len(path.parts) >= 2 and path.parts[0].lower() == "available" and path.parts[1].lower() == "src":
         return Path.cwd() / path
     return SCRIPT_DIR / path
 

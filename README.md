@@ -10,7 +10,7 @@ Chinese documentation: [README.zh-CN.md](README.zh-CN.md)
 
 ```text
 chemicalbook-availability/
-|-- buse/
+|-- src/
 |   |-- batch_smiles_availability_lookup.py      # Main batch runner
 |   |-- chemicalbook_screenshot_qwen_test.py     # Fast Playwright backend
 |   |-- chemicalbook_browser_use_agent.py        # Browser-use + Qwen agent backend
@@ -27,6 +27,14 @@ chemicalbook-availability/
 ```
 
 For GitHub, keep raw results and screenshots out of version control unless they are small examples. Output folders such as `mw_avai/`, `output-batch/`, `agent-batch/`, and `avai_img/` are runtime artifacts.
+
+## Script Reference
+
+- `src/batch_smiles_availability_lookup.py`: Main entry point for batch jobs. It reads a CSV `smiles` column, dispatches each row to the selected backend, writes `row_*/result.json`, saves screenshots/HTML when available, builds `batch_summary.json`, and retries `blocked=true` rows across rounds.
+- `src/chemicalbook_screenshot_qwen_test.py`: Fast backend. It resolves SMILES through PubChem, searches ChemicalBook with CAS or IUPAC name using fixed Playwright actions, captures the search page, parses the DOM for exact matches and supplier counts, and can optionally call Qwen vision for screenshot review.
+- `src/chemicalbook_browser_use_agent.py`: Browser-use agent backend for SiliconFlow/Qwen. It keeps the older agent-driven workflow for cases where a vision model controls browser actions and returns structured availability JSON.
+- `src/chemicalbook_browser_use_agent_google.py`: Browser-use agent backend for Google/Gemini. It provides the same agent workflow through Gemini-compatible credentials and model settings.
+- `src/draw_molecule_grid.py`: Visualization utility. It reads molecule CSV files, renders RDKit structures in boxed grids, labels molecules with CID when available, and supports `--scaler x*y` for grid size.
 
 ## Input Format
 
@@ -72,7 +80,7 @@ Do not commit API keys.
 Run the fast batch lookup:
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\example\input\mw-filter-example.csv `
   --column smiles `
   --output-root .\example\output `
@@ -85,13 +93,13 @@ Output layout:
 
 ```text
 example/output/
-├─ row_0001/
-│  ├─ result.json
-│  ├─ search_page.png
-│  └─ search_page.html
-├─ row_0002/
-│  └─ ...
-└─ batch_summary.json
+|-- row_0001/
+|   |-- result.json
+|   |-- search_page.png
+|   `-- search_page.html
+|-- row_0002/
+|   `-- ...
+`-- batch_summary.json
 ```
 
 Each `result.json` contains fields such as:
@@ -149,7 +157,7 @@ The scripts do not bypass captchas, login walls, or site restrictions.
 Recommended for production-style batch lookup.
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\mw_avai `
@@ -163,7 +171,7 @@ This mode uses deterministic Playwright actions and DOM parsing. It is faster an
 Optional one-shot Qwen vision check:
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\mw_avai `
@@ -178,7 +186,7 @@ python .\buse\batch_smiles_availability_lookup.py `
 Legacy mode using browser-use and a vision-capable model to control the browser.
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\agent_batch `
@@ -197,7 +205,7 @@ The main batch script can automatically retry `blocked=true` rows across rounds.
 Use low concurrency for ChemicalBook:
 
 ```powershell
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\mw_filter_candidate.csv `
   --column smiles `
   --output-root .\mw_avai `
@@ -213,7 +221,7 @@ python .\buse\batch_smiles_availability_lookup.py `
 Generate CID-labeled molecule grids from a CSV file:
 
 ```powershell
-python .\buse\draw_molecule_grid.py `
+python .\src\draw_molecule_grid.py `
   --input-csv .\mw_filter_candidate.csv `
   --output-dir .\avai_img `
   --scaler 5*4 `
@@ -226,7 +234,7 @@ python .\buse\draw_molecule_grid.py `
 
 ```powershell
 # 1. Run availability lookup
-python .\buse\batch_smiles_availability_lookup.py `
+python .\src\batch_smiles_availability_lookup.py `
   --input-csv .\example\input\mw-filter-example.csv `
   --column smiles `
   --output-root .\example\output `
@@ -235,7 +243,7 @@ python .\buse\batch_smiles_availability_lookup.py `
   --workers 1
 
 # 2. Visualize final selected molecules
-python .\buse\draw_molecule_grid.py `
+python .\src\draw_molecule_grid.py `
   --input-csv .\mw_filter_candidate.csv `
   --output-dir .\example\output\figures `
   --scaler 5*4
