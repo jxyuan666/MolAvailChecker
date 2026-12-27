@@ -1,5 +1,5 @@
-browser-use
-playwright
-pubchempy
-requests
-pillow
+browser-use==1.0.12
+playwright>=1.56,<2
+rdkit>=2024.3
+requests>=2.31
+pillow>=10

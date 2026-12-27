@@ -1,259 +1,54 @@
-# ChemicalBook 分子可购买性批量查询
+# MolAvailChecker
 
-本项目用于批量判断一批 SMILES 分子在 ChemicalBook 上是否存在精确匹配的可购买供应商。
+程序先核对分子，再查询 ChemicalBook。结果只写 JSON 和经过复核的网页原始元素 PNG，无 HTML、录像和本地采购数据库。
 
-流程是：读取 CSV 的 `smiles` 列，用 PubChem 将 SMILES 解析为 CAS 或 IUPAC Name，再用该查询词检索 ChemicalBook，保存检索页截图、HTML 和结构化 JSON 结果。
+## 安装与运行
 
-英文文档：[README.md](README.md)
+推荐 Python 3.12 和较新的操作系统。Bash 示例
 
-## 推荐目录结构
-
-```text
-chemicalbook-availability/
-|-- src/
-|   |-- batch_smiles_availability_lookup.py      # 主批处理脚本
-|   |-- chemicalbook_screenshot_qwen_test.py     # fast 模式后端，Playwright 固定检索
-|   |-- chemicalbook_browser_use_agent.py        # browser-use + Qwen agent 后端
-|   |-- chemicalbook_browser_use_agent_google.py # browser-use + Gemini 后端
-|   `-- draw_molecule_grid.py                    # 分子结构网格绘图
-|-- example/
-|   |-- input/
-|   |   `-- mw-filter-example.csv                # 5 个分子的示例输入
-|   |-- output/                                  # quickstart 生成的示例输出
-|   `-- run-prompt.txt                          # 可直接运行的示例命令
-|-- README.md
-|-- README.zh-CN.md
-`-- requirements.txt
-```
-
-建议 GitHub 只上传源码、README、requirements 和小型示例输入。运行产生的 `row_*/result.json`、截图、HTML 和大目录建议放在 `.gitignore` 中。
-
-## 脚本说明
-
-- `src/batch_smiles_availability_lookup.py`：主批处理入口。读取 CSV 的 `smiles` 列，按行调用指定后端，写出 `row_*/result.json`、截图、HTML 和 `batch_summary.json`，并支持对 `blocked=true` 行按轮次自动重跑。
-- `src/chemicalbook_screenshot_qwen_test.py`：fast 模式后端。用 PubChem 将 SMILES 解析为 CAS 或 IUPAC Name，用 Playwright 固定流程检索 ChemicalBook，截图并解析页面，判断精确匹配和供应商数量，也可选择调用 Qwen 视觉模型辅助看图。
-- `src/chemicalbook_browser_use_agent.py`：SiliconFlow/Qwen 的 browser-use agent 后端。保留由视觉模型控制浏览器的旧方案，用于需要 agent 自动操作页面并返回结构化 JSON 的场景。
-- `src/chemicalbook_browser_use_agent_google.py`：Google/Gemini 的 browser-use agent 后端。功能与 Qwen agent 后端一致，但使用 Gemini 相关 API key 和模型配置。
-- `src/draw_molecule_grid.py`：分子绘图工具。读取分子 CSV，用 RDKit 绘制带方框的分子结构网格图，支持 CID 标注和 `--scaler x*y` 控制每张图的排列规模。
-
-## 输入文件
-
-输入 CSV 至少需要 `smiles` 列。`cid` 不是必须字段，但推荐保留，方便后续整理和绘图。
-
-```csv
-cid,smiles
-6926425,C1=CC(=CC=C1C[C@@H](C(=O)[O-])[NH3+])F
-6926427,C1=CC(=CC(=C1)F)C[C@@H](C(=O)[O-])[NH3+]
-```
-
-## 安装环境
-
-推荐使用 conda 安装 RDKit，再用 pip 安装其它依赖。
-
-```powershell
-conda create -n chembook python=3.11 -y
-conda activate chembook
-conda install -c conda-forge rdkit pillow -y
-pip install -r requirements.txt
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m playwright install chromium
+python src/batch_smiles_availability_lookup.py --cid 2244 --output-root outputs/aspirin
+python src/batch_smiles_availability_lookup.py --name aspirin --cas 50-78-2 --runner agent --vision --output-root outputs/model
+python src/batch_smiles_availability_lookup.py --input-csv example/input/mw-filter-example.csv --limit 1 --output-root outputs/batch
 ```
 
-如果使用 Qwen 或 Gemini agent，需要在环境变量里设置 API key。不要把 key 写入代码或提交到 GitHub。
+旧系统可通过 PLAYWRIGHT_NODEJS_PATH 和 MOLAVAIL_CHROMIUM 指定兼容的 Node 和 Chromium。
 
-SiliconFlow/Qwen 示例：
+## 输入和后端
 
-```powershell
-$env:SILICONFLOW_API_KEY="your_api_key"
-$env:SILICONFLOW_MODEL="Qwen/Qwen3-VL-30B-A3B-Instruct"
+- 单分子可以组合多个选项，批量 CSV 每行一个分子。支持 cid、smiles、inchi、inchikey、name、cas、chembl、chebi、drugbank、kegg、hmdb、unii、wikidata。表头不区分大小写。--column 指定自定义 SMILES 列。其他列忽略。每个非空标识须各自唯一且一致。输入会发送到 PubChem，检索词会发送给 ChemicalBook。
+- --runner fast 直接使用 Playwright。--runner agent 使用 browser-use 1.0.12 的 Tools 注册工具并由程序依序调用。两个模式都用 Playwright 管理浏览器，不启动可自行导航和截图的 Agent。旧脚本名称保留，参数统一为主程序的 --help 清单，旧并发和重试选项已取消。
+- --vision 只将通过检查的截图提交给外部模型，可能产生费用。默认 deepseek-flash 使用 DEEPSEEK_API_KEY，也可用 --provider siliconflow 配合 SILICONFLOW_API_KEY，或 --provider google 配合 GEMINI_API_KEY。--model 指定视觉模型。令牌从环境变量读取。未开启 --vision 时不会发送图片。
+- --max-terms 1 至 3，默认 3。优先检索反向映射一致的 CAS、IUPAC 名和常用名。仅明确的结果页未匹配时才换词。--no-directories 只查结果卡，默认最多再打开国内和国外两个同一 CB 编号的供应商目录。截图失败不重新搜索。
+
+## 限速与恢复
+
+同一用户共享 ~/.molavailchecker/queue.json 和文件锁。串行执行，按搜索和目录导航计数，不按静态资源计数。默认间隔 60 秒，滚动每小时 60 次、每天 300 次。--interval、--hourly、--daily 分别要求至少 30 秒、至多 60 次、至多 300 次。请遵守站点更严格的配额。不同机器和账户之间不共享限额。
+
+拦截、登录、异常遮罩和人机验证会暂停。429、503 遵守 Retry-After。无头运行时保存进度并退出。--manual 需要图形环境，人工在同一窗口处理后按回车。检查通过且冷却结束后允许一次继续，若再次受限即停机。浏览器关闭后不保存登录状态。无人值守长期运行应使用站点授权的数据服务。
+
+新任务使用空目录。仅在访问恢复后，用相同命令加 --resume 继续受限及待办行。不要定时重试受限任务。退出码 0 表示完成，1 表示有异常行，2 表示暂停或参数错误。
+
+## 结果
+
+- batch_summary.json 保存各行状态。row_0001/result.json 保存输入、实际检索词、匹配依据、数量、目录、供应商和图片相对路径。图片包括 search_page.png 和可选的 suppliers_1.png、suppliers_2.png。
+- matched 表示卡片匹配。match 为 cas_to_cid 时仅核验 CAS 反查同一 CID，无法证明商品的立体结构。structure_verified 为真表示核对完整 InChIKey 或异构 SMILES。SMILES 核验保留手性、同位素、组分和电荷。名称只用于检索。
+- suppliers 仅接受同行有明确标识的商家。无法解析的价格留空。listed 表示目录记录，priced 表示标价，均不保证库存。若只有供应商数量和链接，或表格没有支持的字段，可能没有商家明细。不自动翻页。模型结果仅放在 vision.unverified_transcription 中，不覆盖身份或报价。
+- no_verified_match 表示无唯一可验证匹配。unknown 表示未知页面或导航失败。identity_error 表示解析或上游请求失败。blocked、rate_limited 会暂停，后续行 pending。不能据此断言分子不可采购。
+- 截图前后检查页面、身份、DOM 变化和遮挡，通过才保存原始元素 PNG。异常时允许缺图，保留已提取字段。动态网页无法保证零漏检。
+
+参考 [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest)、[DeepSeek 视觉输入](https://api-docs.deepseek.com/guides/vision/)、[Retry-After](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)。
+
+## ChemicalBook 暂停期间的独立目录查询
+
+```bash
+python src/batch_smiles_availability_lookup.py --runner catalog --input-csv example/input/mw-filter-example.csv --output-root outputs/directory
 ```
 
-## Quickstart
+该模式只查 PubChem Chemical Vendors，不会启动浏览器、调用视觉模型或改变 ChemicalBook 暂停状态。每行 JSON 的 leads 保留来源 CID、SID、货号和产品链接。目录映射可能包含其他立体异构体或过期页面，未核验商品本身，价格和库存留空。供应商名称数按字符串去重。
 
-推荐优先使用 fast 模式。该模式由 Playwright 固定执行打开网页、关闭弹窗、输入查询词、点击搜索、截图和解析页面，不让模型控制浏览器。
-
-```powershell
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\example\input\mw-filter-example.csv `
-  --column smiles `
-  --output-root .\example\output `
-  --runner fast `
-  --headless `
-  --workers 1
-```
-
-输出结构：
-
-```text
-example/output/
-|-- row_0001/
-|   |-- result.json
-|   |-- search_page.png
-|   `-- search_page.html
-|-- row_0002/
-|   `-- ...
-`-- batch_summary.json
-```
-
-## 结果字段
-
-每个 `result.json` 会包含：
-
-```json
-{
-  "input_smiles": "",
-  "pubchem_cid": 0,
-  "pubchem_iupac_name": "",
-  "pubchem_cas": "",
-  "search_query": "",
-  "search_query_type": "cas",
-  "exact_match_en": false,
-  "matched_name_en": "",
-  "matched_cas": "",
-  "domestic_suppliers_en": null,
-  "foreign_suppliers_en": null,
-  "blocked": false,
-  "failure_reason": ""
-}
-```
-
-结果解释：
-
-```text
-blocked=true
-  页面被人机验证、访问限制或服务异常挡住。这个结果应视为未知。
-
-blocked=false 且 exact_match_en=true
-  找到精确匹配，可使用国内/国外供应商数量。
-
-blocked=false 且 exact_match_en=false
-  按当前 PubChem 查询信息没有找到精确匹配。
-```
-
-## 精确匹配逻辑
-
-对每个 SMILES：
-
-1. 用 PubChem 查询分子。
-2. 优先提取 PubChem CAS，包括 synonyms 和 PUG-View。
-3. 如果没有 CAS，则使用 PubChem IUPAC Name。
-4. 用 CAS 或 IUPAC Name 检索 ChemicalBook。
-5. CAS 查询时，ChemicalBook 页面 CAS 必须与查询 CAS 完全一致。
-6. IUPAC 查询时，页面英文名称或标题必须与查询 IUPAC Name 完全一致。
-7. 精确匹配后提取国内供应商和国外供应商数量。
-
-脚本不会绕过验证码、登录墙或网站访问限制。
-
-## fast 模式
-
-正式批量查询建议使用：
-
-```powershell
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --column smiles `
-  --output-root .\mw_avai `
-  --runner fast `
-  --headless `
-  --workers 1
-```
-
-如果需要让 Qwen 只看一次截图辅助判断，可以加：
-
-```powershell
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --column smiles `
-  --output-root .\mw_avai `
-  --runner fast `
-  --fast-use-vision `
-  --headless `
-  --workers 1
-```
-
-## agent 模式
-
-agent 模式使用 browser-use 和视觉模型控制浏览器，速度比 fast 模式慢，但可以保留作为备用方案。
-
-Qwen 后端：
-
-```powershell
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --column smiles `
-  --output-root .\agent_batch `
-  --runner agent `
-  --provider siliconflow `
-  --headless `
-  --workers 1
-```
-
-Gemini 后端：
-
-```powershell
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --column smiles `
-  --output-root .\agent_batch_google `
-  --runner agent `
-  --provider google `
-  --headless `
-  --workers 1
-```
-
-## blocked 自动重跑
-
-`batch_smiles_availability_lookup.py` 主脚本自带 blocked 自动重跑逻辑。每一轮结束后，它会只把 `blocked=true` 的行放入下一轮继续跑，直到没有 blocked，或达到 `--max-blocked-rounds`。
-
-低速稳定运行示例：
-
-```powershell
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --column smiles `
-  --output-root .\mw_avai `
-  --runner fast `
-  --headless `
-  --workers 1 `
-  --blocked-retry-workers 1 `
-  --blocked-cooldown-seconds 30
-```
-
-## 分子结构绘图
-
-从 CSV 生成带 CID 标注的分子结构网格图：
-
-```powershell
-python .\src\draw_molecule_grid.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --output-dir .\outputs\figures `
-  --scaler 5*4 `
-  --output-prefix mw_filter_candidate_molecules
-```
-
-`--scaler x*y` 控制每张图的列数和行数。例如 `5*4` 表示每张图 5 列、4 行，共 20 个方框。
-
-## 最小完整流程
-
-```powershell
-# 1. 批量查询可购买性
-python .\src\batch_smiles_availability_lookup.py `
-  --input-csv .\example\input\mw-filter-example.csv `
-  --column smiles `
-  --output-root .\example\output `
-  --runner fast `
-  --headless `
-  --workers 1
-
-# 2. 对筛选后的分子绘图
-python .\src\draw_molecule_grid.py `
-  --input-csv .\mw_filter_candidate.csv `
-  --output-dir .\example\output\figures `
-  --scaler 5*4
-```
-
-## 实用建议
-
-- 建议 `--workers 1` 或 `--workers 2`，并发过高容易触发 ChemicalBook 人机验证。
-- `blocked=true` 代表未知，不代表不可购买。
-- 保留 `search_page.png` 和 `search_page.html`，方便人工复核。
-- 不要提交 API key、完整截图目录、大体积 HTML 输出到 GitHub。
+在原始 CID 缺少 CAS 且分子含正负电荷时，通过完整 InChIKey 查找其他质子化写法。要求完整 InChI 一致，且 RDKit 电荷归一后的异构结构、组分数和总电荷相同。保留原 CID，以 equivalent_cids 标记关联记录。只使用能通过 PubChem CAS 标识符接口唯一反查的 CAS。cas_to_equivalent_cid 表示从对应的另一种写法获取 CAS，不能当作商品页直接提供的结构。页面停止时 reason 区分 HTTP 状态、验证或登录文字、嵌入内容、弹窗等。没有保存任何验证页面。

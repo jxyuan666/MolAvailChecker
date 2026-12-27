@@ -10,8 +10,7 @@ __pycache__/
 *.csv
 *.txt
 !requirements.txt
-!example/**/*.csv
-!example/run-prompt.txt
+!example/input/mw-filter-example.csv
 
 outputs/*
 !outputs/.gitkeep
@@ -37,5 +36,10 @@ src/retry_blocked_fast_inplace.py
 *.png
 *.html
 *.jsonl
-!example/output/**/*.png
-!example/output/**/*.html
+
+
+.venv/
+.runtime/
+/tests/
+/example/output/
+*.key
